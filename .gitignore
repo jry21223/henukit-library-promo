@@ -1,0 +1,13 @@
+__pycache__/
+rendered/
+*.sheet.png
+hero/picture.mp4
+hero/score.wav
+short/vision.mp4
+short/score.wav
+short/fonts.conf
+short/cache/
+editorial/type.mp4
+editorial/score.wav
+editorial/HENU-Kit-Editorial-14s.mp4
+editorial/final.png

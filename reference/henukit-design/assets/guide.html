@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HENU Kit · 视觉与交互手册</title>
+<style>
+{{CSS}}
+.hk h1,.hk h2,.hk h3,.hk p{margin:0}
+.hk .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hk .spread{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hk header{border-bottom:1px solid var(--hk-line)}
+header .frame{min-height:56px}
+.hk nav a,.hk footer a{font:12px var(--hk-font-mono);color:var(--hk-ink);text-decoration:none;display:inline-grid;align-items:center;min-height:44px}
+.hk nav a:hover,.hk footer a:hover{color:var(--hk-accent-text)}
+.hk nav{gap:24px!important}
+.hk .hero{display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:auto;min-height:52vh}
+.hk .intro{padding:64px var(--hk-gutter);align-self:center}
+.hk .hero h1{margin:16px 0 24px}
+.hk .hero .subtitle{font:500 clamp(24px,3.2vw,40px)/1.3 var(--hk-font-display);margin-top:8px}
+.hk .lede{font-size:14px;line-height:28px;max-width:448px;margin:20px 0 28px;color:rgb(22 21 19/.7)}
+.hk .board{display:grid;place-items:center;position:relative;border-left:1px solid var(--hk-line);padding:60px 28px}
+.hk .board>svg{width:min(100%,384px)}
+.hk .fig{position:absolute;top:16px;left:16px}
+.hk .plus{position:absolute;bottom:16px;right:16px}
+.hk .section{padding-block:56px;border-top:1px solid var(--hk-line)}
+.hk .heading{margin-bottom:28px}
+.hk h2{font:700 32px/1.3 var(--hk-font-display);margin-top:8px;letter-spacing:-.025em}
+.hk h3{font:700 20px/1.4 var(--hk-font-display)}
+.hk .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--hk-line)}
+.hk .swatches div{padding:16px;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.hk .swatches div+div{border-left:1px solid var(--hk-line)}
+.hk .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hk .text{font-size:14px;line-height:1.85;max-width:60ch}
+.hk .line{border-top:1px solid var(--hk-line);margin-top:24px;padding-top:20px}
+.hk .type{font:700 clamp(42px,6vw,88px)/1 var(--hk-font-display);letter-spacing:-.025em;margin-bottom:12px}
+.hk .label{letter-spacing:.22em}
+.hk .subjects{margin:24px 0 12px}
+.hk .controls{display:flex;flex-wrap:wrap;gap:8px}
+.hk .card{background:var(--hk-paper);text-align:left;padding:0;cursor:pointer}
+.hk .cover{position:relative}
+.hk .cover:before{content:"";position:absolute;top:12px;left:12px;width:44%;height:4px;background:rgb(22 21 19/.1);box-shadow:0 9px rgb(22 21 19/.08)}
+.hk .cards{margin-top:16px}
+.hk .play{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hk-line);border-left:1px solid var(--hk-line)}
+.hk .sample{min-width:0;border-right:1px solid var(--hk-line);border-bottom:1px solid var(--hk-line);padding:24px;display:flex;flex-direction:column;gap:16px}
+.hk .sample svg{width:80%;align-self:center;max-width:240px}
+.hk .printstage{margin-top:24px;display:grid;place-items:center;min-height:240px;padding:32px 12px;background-color:var(--hk-ink);--hk-grid:48px;--line:rgb(242 240 234/.08)}
+.hk .printstage svg{display:block;width:100%;height:auto;max-width:var(--max);margin:auto}
+.hk .printstage>div{width:100%}
+.hk .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.hk .metrics strong{font:700 30px/36px var(--hk-font-display);display:block;margin-top:4px}
+.hk .symbol{width:16px;height:16px;vertical-align:middle;margin-right:6px}
+.hk .symbols{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.hk .badge{color:var(--hk-accent-text);margin-right:4px}
+.hk footer{border-top:1px solid var(--hk-line);padding-block:24px}
+.hk [hidden]{display:none!important}
+.hk .sample .mono,.hk .row,.hk .spread{overflow-wrap:anywhere}
+@media(max-width:900px){.hk .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.hk .cols{grid-template-columns:1fr;gap:24px}.hk .play{grid-template-columns:repeat(2,1fr)}.hk .hero{grid-template-columns:1fr;min-height:0}.hk .intro{padding-block:40px}.hk .board{border-left:none;border-top:1px solid var(--hk-line);padding:48px 24px 20px}.hk .board>svg{max-width:252px}.hk .section{padding-block:36px}.hk .swatches div{min-height:110px;padding:12px}.hk .header{padding-top:14px}.hk nav{gap:14px!important}}
+@media(max-width:560px){.hk .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.hk .sample{padding:12px;gap:10px}.hk h2{font-size:26px}.hk .metrics strong{font-size:24px}.hk .hero h1{font-size:52px}.hk .printstage{padding:16px 8px}.hk .intro{padding-block:28px}.hk .lede{margin:14px 0}.hk header .spread{gap:4px}.hk .section .heading{margin-bottom:20px}.hk nav a{min-width:44px}.hk nav{gap:12px!important}}
+</style></head>
+<body class="hk">
+{{ICONS}}
+<header><div class="frame spread header"><div class="row"><div class="logo">henukit<span>®</span></div><span class="mono label">KEEP IN TOUCH</span></div>
+<nav class="row"><a href="#identity">视觉</a><a href="#components">组件</a><a href="#motion">动效</a><a href="#media">物料</a></nav></div></header>
+<main>
+<div class="hero">
+<div class="intro">
+<p class="index rise"><b>00</b> / DESIGN SYSTEM</p>
+<h1 class="display rise" style="--delay:.1s">HENUKIT<span class="subtitle" style="display:block">视觉与交互手册</span></h1>
+<span class="rule grow"></span>
+<p class="lede rise" style="--delay:.18s">从资料库的五本书开始。看一条橙线、两套西文字体和一张网格，如何从校园工具的首屏走到海报和演示封面。</p>
+<div class="row"><a class="btn" href="#media">看物料样张 →</a><a class="btn outline" href="#components">试用组件</a></div>
+</div>
+<div class="board grid"><div class="fig mono meta"><span class="label">FIG.02</span> 书脊 / <span class="label">SPINES</span></div>
+{{BOOKS}}<span class="plus hot mono">+</span></div></div>
+<section class="section" id="identity"><div class="frame">
+<div class="heading"><div class="index"><b>01</b> / IDENTITY</div><h2>纸、墨与三种橙</h2></div>
+<div class="swatches">
+<div style="background:#f2f0ea">纸面<span class="mono">#F2F0EA</span></div>
+<div style="background:#161513;color:#f2f0ea">正文与底色<span class="mono">#161513</span></div>
+<div style="background:#ff4d00">亮橙色块<span class="mono">#FF4D00</span></div>
+<div style="border:3px solid #d84300">焦点描边<span class="mono">#D84300</span></div>
+<div style="color:#bb3800">浅底橙字<span class="mono">#BB3800</span></div>
+<div style="color:#6b6a66">次级信息<span class="mono">#6B6A66</span></div>
+</div>
+<div class="cols line"><div><div class="type">Aa 01–05</div><p class="mono label">SPACE GROTESK / 700</p><p class="text" style="margin-top:16px">中文标题用黑体，英文字标、标题与统计数字用 Space Grotesk。标题字距收紧 0.025em。正文优先使用苹方或微软雅黑。</p></div>
+<div><div class="index"><b>01</b> / LIBRARY</div><h2>按课程找真题</h2><p class="lede">编号和图注用 IBM Plex Mono。只给英文眉标和数字加字距，中文保持自然间距。资料库桌面标题 72px，手机 36px，说明文字 14px、行高 28px。</p>
+<p class="mono">IBM Plex Mono &nbsp; 400 / 500 &nbsp; 0123456789</p></div></div>
+<div class="metrics"><div><p class="meta">内容框上限</p><strong>1440 px</strong></div><div><p class="meta">图纸网格</p><strong>72 px</strong></div><div><p class="meta">触控下限</p><strong>44 px</strong></div></div>
+</div></section>
+<section class="section" id="components"><div class="frame">
+<div class="heading"><div class="index"><b>02</b> / COMPONENTS</div><h2>资料库组件</h2></div>
+<div class="spread"><p class="text">用示例文件试试搜索、筛选和键盘操作。卡片可打开详情。</p>
+<button class="btn sm" id="reset">重置演示</button></div>
+<div class="subjects"><label class="meta" for="search">搜索资料</label>
+<input type="search" id="search" class="field" placeholder="如：数据结构 / 高等数学"></div>
+<div class="controls" id="filters" role="group" aria-label="资料类型">{{FILTERS}}</div>
+<p id="count" class="meta" role="status" style="margin-top:24px">已显示 4 / 4 份示例</p>
+<div class="cards" id="list">{{CARDS}}</div>
+<div class="empty" hidden id="empty"><p>没有匹配的资料</p><button class="btn outline sm" id="clear" style="margin-top:16px">清空筛选</button></div>
+<dialog aria-labelledby="dialogtitle" id="detail"><div class="spread"><span class="index">PREVIEW</span><button class="btn sm outline" id="close">关闭 ×</button></div><h2 id="dialogtitle"></h2><p class="lede" id="desc"></p></dialog>
+<div class="line"><h3>图标与键位</h3><p class="text" style="margin-top:8px">四格键和下拉箭头沿用站点形状，其余为配套扩展。按 Tab 移动焦点，Enter 打开资料卡，Esc 关闭弹窗。</p>
+<div class="symbols">{{SYMBOLS}}</div></div>
+</div></section>
+<section class="section" id="motion"><div class="frame">
+<div class="spread heading"><div><div class="index"><b>03</b> / MOTION</div><h2>一个动作，一幅线稿</h2></div>
+<div class="row"><button id="play" class="btn sm">重播入场</button><button id="pause" class="btn outline sm">暂停书脊</button></div></div>
+<div class="play" id="scenes">{{SCENES}}</div>
+<div class="cols line"><div><h3>从眉标到橙线</h3><p class="text" style="margin-top:10px">眉标先出现，标题、说明、统计依次延迟 100、180、260ms。每项上移 36px，用时 700ms。橙线从第 400ms 开始向右生长，半秒完成。</p></div>
+<div><h3>书脊与翻页</h3><p class="text" style="margin-top:10px">五本书依次相差 220ms，单程上移 5 个图形单位，用时 1.6 秒。底部描线用时 2.6 秒，间隔 0.9 秒。离开视口暂停。减少动态时显示静态终帧。</p></div></div>
+</div></section>
+<section class="section" id="media"><div class="frame">
+<div class="heading"><div class="index"><b>04</b> / APPLICATIONS</div><h2>同一主题，六种画幅</h2></div>
+<p class="text" style="margin-bottom:16px">从网站延展的宣传母版。切换画幅，观察字标、标题、图版和入口如何重新分配空间。</p>
+<div class="controls" role="group" aria-label="画幅" id="formats">{{FORMATS}}</div>
+<div class="printstage grid">{{SHEETS}}</div>
+<p class="meta" style="margin-top:16px" id="spec" role="status">1080 × 1440 px</p>
+</div></section>
+</main>
+<footer><div class="frame spread"><div><p class="logo">henukit<span>®</span></p><p class="meta" style="margin-top:8px">学生自主运营 · 非河南大学官方项目</p></div>
+<div class="row"><a href="https://henukit.cn/library">资料库 ↗</a><a href="https://github.com/jry21223/HENU-Kit-DEV/blob/main/docs/product/DESIGN_SYSTEM.md">设计基准 v2.1 ↗</a></div></div></footer>
+<script>
+const el=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+function single(id,run){
+ const buttons=all('#'+id+' button');
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));run(i,b)})
+}
+let type='';
+function filter(){
+ const q=el('search').value.trim().toLowerCase(), cards=all('#list button');
+ let n=0;
+ for(const c of cards){
+   c.hidden=!!((type&&c.dataset.type!==type)||!c.textContent.toLowerCase().includes(q));
+   if(!c.hidden)n++
+ }
+ el('count').textContent='已显示 '+n+' / '+cards.length+' 份示例';el('empty').hidden=n!==0
+}
+single('filters',(i,b)=>{type=i?b.textContent:'';filter()});
+el('search').oninput=filter;
+el('reset').onclick=el('clear').onclick=()=>{el('search').value='';el('filters').querySelector('button').click();el('search').focus()};
+all('#list button').forEach(c=>c.onclick=()=>{
+ el('dialogtitle').textContent=c.querySelector('strong').textContent;
+ el('desc').textContent=c.dataset.type+' · 这是交互示例。真实文件请到 HENU Kit 资料库查找。';
+ el('detail').showModal()
+});
+el('close').onclick=()=>el('detail').close();
+el('detail').onclick=e=>{const r=e.target.getBoundingClientRect();if(e.target===el('detail')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))el('detail').close()};
+single('formats',i=>all('.printstage>div').forEach((d,j)=>{d.hidden=i!==j;if(i===j)el('spec').textContent=d.dataset.spec}));
+const targets=all('.board,.sample:first-child'), pref=matchMedia('(prefers-reduced-motion: reduce)');
+let stop=false;
+function update(){
+ const reduced=pref.matches||navigator.connection?.saveData;
+ targets.forEach(t=>{t.classList.toggle('running',!reduced);t.classList.toggle('paused',stop||document.hidden||t.dataset.visible!=='true')});
+ el('pause').textContent=reduced?'静态模式':stop?'继续书脊':'暂停书脊';
+ el('pause').disabled=el('play').disabled=!!reduced;
+}
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>e.target.dataset.visible=e.isIntersecting);update()});
+targets.forEach(t=>io.observe(t));pref.addEventListener('change',update);document.addEventListener('visibilitychange',update);update();
+el('pause').onclick=()=>{stop=!stop;update()};
+el('play').onclick=()=>all('.sample').forEach((c,i)=>{c.classList.remove('rise');void c.offsetWidth;c.style.setProperty('--delay',i*70+'ms');c.classList.add('rise')});
+</script></body></html>

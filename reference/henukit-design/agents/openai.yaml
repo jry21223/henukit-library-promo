@@ -1,0 +1,13 @@
+interface:
+  display_name: HENU Kit · 视觉与交互设计
+  short_description: 沿用河大工具箱的瑞士网格、字体与工程线稿，制作海报、推文、演示和界面
+  default_prompt: 使用 $henukit-design 为资料库做一张 3:4 期末复习宣传海报和配套横版封面。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

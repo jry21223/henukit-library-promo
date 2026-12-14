@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+<symbol id="modules" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></symbol>
+<symbol id="chevron" viewBox="0 0 12 12"><path fill="none" d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="next" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2 8h12M9 3l5 5-5 5"/></symbol>
+<symbol id="back" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 8H2m5-5L2 8l5 5"/></symbol>
+<symbol id="close" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 3l10 10M3 13 13 3"/></symbol>
+<symbol id="add" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M8 2v12M2 8h12"/></symbol>
+<symbol id="download" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M8 1v10M4 7l4 4 4-4M2 13v1h12v-1"/></symbol>
+<symbol id="external" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 12 13 3M5 3h8v8"/></symbol>
+<symbol id="search" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M11 11l4 4M12 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></symbol>
+</svg>

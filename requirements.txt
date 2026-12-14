@@ -1,0 +1,5 @@
+Pillow==11.1.0
+numpy==2.2.4
+scipy==1.15.3
+cffi==1.17.1
+pycairo==1.27.0
